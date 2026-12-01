@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GPU Matmul Bench</title>
+  <style>
+    :root { --bg: #ffffff; --fg: #1d2330; --muted: #5b6475; --line: #dde2ea; --ok: #1a7f37; --err: #c62828; --accent: #2f5fb3; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #14171d; --fg: #e6e9ef; --muted: #9aa3b2; --line: #2b313c; --ok: #4cc26b; --err: #ff6b6b; --accent: #7aa7ff; }
+    }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, sans-serif; }
+    main { max-width: 920px; margin: 0 auto; padding: 24px 16px; }
+    h1 { font-size: 1.4rem; margin: 0 0 4px; }
+    p { color: var(--muted); margin: 0 0 16px; }
+    .controls { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+    button { background: var(--accent); color: #fff; border: 0; border-radius: 6px; padding: 8px 16px; font: inherit; cursor: pointer; }
+    button:disabled { opacity: .5; cursor: default; }
+    select { font: inherit; padding: 6px; }
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    th { color: var(--muted); font-weight: 600; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .ok { color: var(--ok); } .err { color: var(--err); white-space: normal; }
+    #notes, #status { color: var(--muted); font-size: .9rem; margin-top: 12px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>GPU matmul in the browser: WGSL vs GLSL</h1>
+  <p>FP32 C = A x B on square matrices. Each kernel is checked against a float64 CPU dot product on 256 sampled outputs.</p>
+  <div class="controls">
+    <label>Size
+      <select id="size">
+        <option>256</option>
+        <option selected>512</option>
+        <option>1024</option>
+      </select>
+    </label>
+    <button id="run">Run benchmark</button>
+    <span id="status"></span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Backend</th><th>Kernel</th><th class="num">ms</th><th class="num">GFLOP/s</th><th>Check (rel. error)</th></tr></thead>
+      <tbody id="results"></tbody>
+    </table>
+  </div>
+  <div id="notes"></div>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>

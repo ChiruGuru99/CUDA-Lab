@@ -1,0 +1,4 @@
+bin/
+*.ncu-rep
+*.nsys-rep
+kaggle/out/
